@@ -1,0 +1,70 @@
+import SwiftUI
+
+struct NewMessageView: View {
+    @State private var searchText = ""
+    @StateObject private var viewModel = NewMessageViewModel()
+    @Binding var selectedUser: User?
+    @Environment(\.dismiss) var dismiss
+    
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                TextField("До: ", text: $searchText)
+                    .frame(height: 44)
+                    .padding(.leading)
+                    .background(Color(.systemGroupedBackground))
+                
+                Text("КОНТАКТИ")
+                    .foregroundColor(.gray)
+                    .font(.footnote)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                
+                ForEach(viewModel.users) { user in
+                    VStack {
+                        HStack {
+                            if let base64 = user.profileImageUrl, let data = Data(base64Encoded: base64),
+                               let uiImage = UIImage(data: data) {
+                                Image(uiImage: uiImage)
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 40, height: 40)
+                                    .clipShape(Circle())
+                            } else {
+                                CircularProfileImageView(user: user, size: .small)
+                            }
+
+                            Text(user.fullname)
+                                .font(.subheadline)
+                                .fontWeight(.semibold)
+                            
+                            Spacer()
+                        }
+                        .padding(.leading)
+                        
+                        Divider()
+                            .padding(.leading, 40)
+                    }
+                    .onTapGesture {
+                        selectedUser = user
+                        dismiss()
+                    }
+                }
+            }
+            .navigationTitle("Нове повідомлення")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button("Скасувати") {
+                        dismiss()
+                    }
+                    .foregroundColor(.black)
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    NewMessageView(selectedUser: .constant(User.MOCK_USER))
+}

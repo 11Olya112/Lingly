@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C49195912DAEFBC60064E4EA /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = C49195902DAEFBC60064E4EA /* FirebaseAuth */; };
+		C49195932DAEFBC60064E4EA /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = C49195922DAEFBC60064E4EA /* FirebaseFirestore */; };
+		C49195952DAEFBC60064E4EA /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = C49195942DAEFBC60064E4EA /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		C43E13062D5912A6009CB599 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -29,20 +35,31 @@
 		C43E130F2D5912A6009CB599 /* MessengerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MessengerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C49195542DAEF8C10064E4EA /* Exceptions for "Messenger" folder in "MessengerTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"GoogleService-Info.plist",
+			);
+			target = C43E13042D5912A6009CB599 /* MessengerTests */;
+		};
+		C49195552DAEF8C10064E4EA /* Exceptions for "Messenger" folder in "MessengerUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"GoogleService-Info.plist",
+			);
+			target = C43E130E2D5912A6009CB599 /* MessengerUITests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C43E12F72D5912A0009CB599 /* Messenger */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C49195542DAEF8C10064E4EA /* Exceptions for "Messenger" folder in "MessengerTests" target */,
+				C49195552DAEF8C10064E4EA /* Exceptions for "Messenger" folder in "MessengerUITests" target */,
+			);
 			path = Messenger;
-			sourceTree = "<group>";
-		};
-		C43E13082D5912A6009CB599 /* MessengerTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MessengerTests;
-			sourceTree = "<group>";
-		};
-		C43E13122D5912A6009CB599 /* MessengerUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MessengerUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -52,6 +69,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C49195912DAEFBC60064E4EA /* FirebaseAuth in Frameworks */,
+				C49195932DAEFBC60064E4EA /* FirebaseFirestore in Frameworks */,
+				C49195952DAEFBC60064E4EA /* FirebaseStorage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -76,8 +96,6 @@
 			isa = PBXGroup;
 			children = (
 				C43E12F72D5912A0009CB599 /* Messenger */,
-				C43E13082D5912A6009CB599 /* MessengerTests */,
-				C43E13122D5912A6009CB599 /* MessengerUITests */,
 				C43E12F62D5912A0009CB599 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -112,6 +130,9 @@
 			);
 			name = Messenger;
 			packageProductDependencies = (
+				C49195902DAEFBC60064E4EA /* FirebaseAuth */,
+				C49195922DAEFBC60064E4EA /* FirebaseFirestore */,
+				C49195942DAEFBC60064E4EA /* FirebaseStorage */,
 			);
 			productName = Messenger;
 			productReference = C43E12F52D5912A0009CB599 /* Messenger.app */;
@@ -129,9 +150,6 @@
 			);
 			dependencies = (
 				C43E13072D5912A6009CB599 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				C43E13082D5912A6009CB599 /* MessengerTests */,
 			);
 			name = MessengerTests;
 			packageProductDependencies = (
@@ -152,9 +170,6 @@
 			);
 			dependencies = (
 				C43E13112D5912A6009CB599 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				C43E13122D5912A6009CB599 /* MessengerUITests */,
 			);
 			name = MessengerUITests;
 			packageProductDependencies = (
@@ -195,6 +210,9 @@
 			);
 			mainGroup = C43E12EC2D59129F009CB599;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C49195562DAEF9260064E4EA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C43E12F62D5912A0009CB599 /* Products */;
 			projectDirPath = "";
@@ -398,6 +416,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"Messenger/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Lingly;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -426,6 +445,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"Messenger/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Lingly;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -552,6 +572,35 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C49195562DAEF9260064E4EA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C49195902DAEFBC60064E4EA /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C49195562DAEF9260064E4EA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		C49195922DAEFBC60064E4EA /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C49195562DAEF9260064E4EA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		C49195942DAEFBC60064E4EA /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C49195562DAEF9260064E4EA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C43E12ED2D59129F009CB599 /* Project object */;
 }
